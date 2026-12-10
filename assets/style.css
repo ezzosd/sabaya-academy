@@ -140,6 +140,15 @@ ul{margin:0 0 1em;padding-inline-start:1.2em}
 
 .tiles{display:grid;gap:16px}
 @media (min-width:760px){.tiles{grid-template-columns:repeat(2,1fr)}}
+/* one tile only: lay it out as a wide row so the section does not look half empty */
+@media (min-width:760px){
+  .tiles-single{grid-template-columns:1fr}
+  .tiles-single .tile{flex-direction:row;align-items:center;gap:22px;padding:26px}
+  .tiles-single .tile-icon{flex:none}
+  .tiles-single .tile-body{flex:1;display:flex;flex-direction:column;gap:8px}
+  .tiles-single .tile p{max-width:62ch}
+  .tiles-single .tile-foot{margin:0;padding:0;flex:none;flex-direction:column;align-items:flex-end;gap:8px;min-width:120px}
+}
 .tile{
   background:#fff;border:1px solid var(--line);border-radius:var(--radius);
   padding:22px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--shadow-sm);
