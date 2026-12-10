@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تواصل — صبايا أكاديمي</title>
+<meta name="description" content="تواصلي مع صبايا أكاديمي للاستفسار عن الدورات والتسجيل.">
+<meta name="theme-color" content="#662583">
+<meta property="og:title" content="تواصل — صبايا أكاديمي">
+<meta property="og:description" content="تواصلي مع صبايا أكاديمي للاستفسار عن الدورات والتسجيل.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="../assets/sabaya-icon-512.png">
+<link rel="icon" href="../assets/sabaya-favicon-crown-32.png" sizes="32x32">
+<link rel="icon" href="../assets/sabaya-favicon-crown-16.png" sizes="16x16">
+<link rel="apple-touch-icon" href="../assets/sabaya-favicon-crown-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/style.css">
+
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="../" aria-label="صبايا أكاديمي — الرئيسية">
+      <img src="../assets/sabaya-logo-mark-96.png" alt="صبايا أكاديمي" width="44" height="44">
+      <span class="brand-text">صبايا أكاديمي</span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      <a href="../">الرئيسية</a><a href="../sewing/">الخياطة</a><a href="../concrete/">الكونكريت</a>
+      <a href="../about/">من نحن</a>
+      <a href="../contact/" aria-current="page">تواصل</a>
+    </nav>
+    <div class="header-cta"><a class="btn btn-primary" href="../#courses">تصفّحي الدورات</a></div>
+    <details class="menu">
+      <summary aria-label="القائمة"><span></span></summary>
+      <div class="menu-panel">
+        <a href="../">الرئيسية</a><a href="../sewing/">الخياطة</a><a href="../concrete/">الكونكريت</a>
+        <a href="../about/">من نحن</a>
+        <a href="../contact/" aria-current="page">تواصل</a>
+        <a class="btn btn-primary" href="../#courses">تصفّحي الدورات</a>
+      </div>
+    </details>
+  </div>
+</header>
+<main>
+  <section class="page-head"><div class="wrap">
+    <nav class="crumbs"><a href="../">الرئيسية</a><span class="sep">/</span><span>تواصل</span></nav>
+    <h1>تواصل</h1>
+    <p class="lead muted">الدورات أونلاين، والتسجيل عبر الإنترنت. أي سؤال عن الدورات أو التسجيل، أرسلي إلينا وسنجيبك.</p>
+  </div></section>
+  <div class="wrap about-grid">
+    <div class="card">
+      <h2>طرق التواصل</h2>
+      <ul class="note-list">
+        <li>واتساب: <span class="field-pending">يُعلن قريبًا</span></li>
+        <li>البريد الإلكتروني: <span class="field-pending">يُعلن قريبًا</span></li>
+        <li>التسجيل: أونلاين من أي مكان، والمواعيد تُعلن قريبًا</li>
+      </ul>
+      <p class="small muted" style="margin-top:14px">تُستكمل فور إرسالك الأرقام والبريد الإلكتروني الرسمي.</p>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h2 style="font-size:1.05rem">قبل التسجيل</h2>
+        <p class="small muted">اختاري القسم والدورة أولًا، ثم أرسلي اسم الدورة في رسالتك.</p>
+        <a class="btn btn-primary" href="../#courses">تصفّحي الدورات</a>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="../assets/sabaya-logo-full.png" alt="صبايا أكاديمي" width="92" height="104">
+        <p>دورات أعمال يدوية للبنات والنساء والأطفال. دورات بشرح عربي بسيط، خطوة بخطوة، لكل العرب.</p>
+      </div>
+      <div class="footer-col">
+        <h4>الأقسام</h4>
+        <ul><li><a href="../sewing/">الخياطة</a></li><li><a href="../concrete/">الكونكريت</a></li></ul>
+      </div>
+      <div class="footer-col">
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="../about/">من نحن</a></li>
+          <li><a href="../contact/">تواصل</a></li>
+          <li><a href="../#how">كيف تسجّلي</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 صبايا أكاديمي</span>
+      <span>الموقع قيد الإنشاء: الأسعار والمواعيد وأسماء المدرّبات تُعلن قريبًا.</span>
+    </div>
+  </div>
+</footer>
+<script>
+  document.querySelectorAll(".video-facade").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var box = btn.closest(".video");
+      var id = box.getAttribute("data-video-id");
+      var frame = document.createElement("div");
+      frame.className = "video-frame";
+      var iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+      iframe.title = box.getAttribute("data-video-title") || "فيديو";
+      iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      iframe.allowFullscreen = true;
+      iframe.loading = "lazy";
+      frame.appendChild(iframe);
+      box.replaceChildren(frame);
+    });
+  });
+</script>
+</body>
+</html>
