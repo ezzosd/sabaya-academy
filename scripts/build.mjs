@@ -228,7 +228,7 @@ function homePage() {
     <div id="continue-slot"></div>
   </section>
 
-  <section class="block" id="path">
+  <section class="block" id="courses">
     <div class="wrap">
       <div class="block-head">
         <h2>مسار التعلّم في الخياطة</h2>
