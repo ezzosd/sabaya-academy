@@ -39,12 +39,12 @@ function header(depth, active) {
       <span class="brand-text">${esc(site.name)}</span>
     </a>
     <nav class="nav" aria-label="التنقل الرئيسي">${navLinks}</nav>
-    <div class="header-cta"><a class="btn btn-primary" href="${u}register/">سجّلي الآن</a></div>
+    <div class="header-cta"><a class="btn btn-primary" href="${u}lessons/">ابدئي التعلّم</a></div>
     <details class="menu">
       <summary aria-label="القائمة"><span></span></summary>
       <div class="menu-panel">
         ${navLinks}
-        <a class="btn btn-primary" href="${u}register/">سجّلي الآن</a>
+        <a class="btn btn-primary" href="${u}lessons/">ابدئي التعلّم</a>
       </div>
     </details>
   </div>
