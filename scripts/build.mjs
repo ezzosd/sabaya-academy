@@ -287,9 +287,9 @@ function homePage() {
       <div class="cta-band">
         <div>
           <h2>جاهزة تبدئين؟</h2>
-          <p>سجّلي بياناتك، ونرسل لك طريقة الدخول إلى الدروس.</p>
+          <p>ابدئي من أول درس في المسار الآن. التسجيل يفتح قريبًا.</p>
         </div>
-        <div class="btn-row"><a class="btn btn-accent" href="register/">سجّلي الآن</a><a class="btn btn-ghost" href="contact/">عندك سؤال؟</a></div>
+        <div class="btn-row"><a class="btn btn-accent" href="${lessonUrl(firstLesson.course, firstLesson)}">ابدئي من أول درس</a><a class="btn btn-ghost" href="lessons/">كل الدروس</a></div>
       </div>
     </div>
   </section>`;
@@ -341,7 +341,7 @@ function sectionPage(section) {
       <div class="pending-stack">
         <div class="pending">
           <strong>الدورات تُفتح درسًا بعد درس</strong>
-          <span class="pending-note">دورة الأساسيات متاحة الآن، والباقي يُضاف إلى المسار تباعًا. سجّلي لتوصلك الدروس الجديدة.</span>
+          <span class="pending-note">دورة الأساسيات متاحة الآن، والدورات التالية تُضاف إلى المسار عند تجهيزها.</span>
         </div>
       </div>
     </div>
@@ -401,11 +401,11 @@ function coursePage(course) {
     </div>
     <aside class="side">
       <div class="card">
-        ${first ? `<a class="btn btn-accent" href="${lessonUrl(course, first)}">ابدئي الدرس الأول</a>` : `<a class="btn btn-accent" href="../../register/">سجّلي لإشعارك عند الفتح</a>`}
-        <p class="enrol-note">${first ? 'الدروس متاحة أونلاين، وتابعينها بالترتيب.' : 'الدورة قيد الإعداد، وسجّلي لتوصلك عند فتحها.'}</p>
+        ${first ? `<a class="btn btn-accent" href="${lessonUrl(course, first)}">ابدئي الدرس الأول</a>` : `<a class="btn btn-ghost" href="../../lessons/">الدروس المتاحة الآن</a>`}
+        <p class="enrol-note">${first ? 'الدروس متاحة أونلاين، وتابعينها بالترتيب.' : 'الدورة قيد الإعداد، ودروسها لم تُنشر بعد.'}</p>
         ${progressBlock(course)}
         <div class="price-line" style="margin-top:14px"><span class="muted small">السعر:</span> <strong><span class="field-pending">يُعلن قريبًا</span></strong></div>
-        <a class="btn btn-ghost" href="../../register/" style="margin-top:10px">التسجيل في الدورة</a>
+        <a class="btn btn-ghost" href="../../register/" style="margin-top:10px">${first ? 'التسجيل في الدورة' : 'حالة التسجيل'}</a>
       </div>
       <div class="card">
         <h2 style="font-size:1.05rem">هل لديك سؤال؟</h2>
@@ -446,7 +446,7 @@ function lessonPage(course, lesson) {
           <span class="video-meta"><strong>${esc(lesson.video.title || lesson.title)}</strong><span>فيديو الدرس</span></span>
         </button>
       </div>`
-    : `<div class="video-empty"><span class="field-pending">فيديو الدرس يُضاف عند تجهيزه</span><p class="small muted mb-0" style="margin-top:10px">مكان الفيديو محفوظ في الصفحة. فور وصول رابط يوتيوب يُضاف هنا دون أي تعديل في التصميم.</p></div>`;
+    : `<div class="video-empty"><span class="field-pending">لم يُضف فيديو هذا الدرس بعد</span><p class="small muted mb-0" style="margin-top:10px">الشرح المتاح الآن هو الخطوات المكتوبة أدناه.</p></div>`;
 
   const body = `
   <section class="page-head">
@@ -595,20 +595,24 @@ function startPage() {
         <h2>الطريق في أربع خطوات</h2>
         <ol class="step-list">
           <li><span class="sl-num">1</span><div class="sl-body"><h3>ابدئي من أول دورة في المسار</h3><p class="mb-0">المسار مرتّب: أساسيات الخياطة أولًا، ثم الباترون، ثم تنفيذ قطعة كاملة. لا تقفزي إلى دورة قبل التي قبلها.</p></div></li>
-          <li><span class="sl-num">2</span><div class="sl-body"><h3>سجّلي بياناتك</h3><p class="mb-0">نموذج قصير: الاسم، ورقم التواصل، والدورة التي تبدأين بها. نتواصل معك لتأكيد التسجيل.</p></div></li>
-          <li><span class="sl-num">3</span><div class="sl-body"><h3>افتحي الدرس واشتغلي معه</h3><p class="mb-0">كل درس فيه فيديو، وخطوات مكتوبة، وباترون أو ورقة تمرين عند الحاجة. شغّلي الفيديو وارجعي للخطوات أثناء العمل.</p></div></li>
+          <li><span class="sl-num">2</span><div class="sl-body"><h3>افتحي الدرس واشتغلي معه</h3><p class="mb-0">كل درس فيه خطوات مكتوبة، وفيديو عند إضافته، وباترون أو ورقة تمرين عند الحاجة. ارجعي للخطوات أثناء العمل.</p></div></li>
+          <li><span class="sl-num">3</span><div class="sl-body"><h3>طبّقي تمرين الدرس</h3><p class="mb-0">كل درس ينتهي بتمرين عملي وملاحظة تنبّهك إلى الخطأ الشائع. التطبيق هو الفرق بين المشاهدة والتعلّم.</p></div></li>
           <li><span class="sl-num">4</span><div class="sl-body"><h3>علّمي الدرس كمكتمل</h3><p class="mb-0">بعد تمرين الدرس، اضغطي «علّمي الدرس كمكتمل». التقدّم يظهر في صفحة الدورة، ويُحفظ على جهازك.</p></div></li>
         </ol>
       </div>
       <div class="card">
         <h2>أسئلة متكرّرة</h2>
         <dl class="faq">
+          <dt>هل كل الدورات متاحة الآن؟</dt>
+          <dd>دورة الأساسيات متاحة بأربعة دروس، وباقي دورات المسار قيد الإعداد ولم تُنشر بعد.</dd>
           <dt>هل الدروس مباشرة أم مسجّلة؟</dt>
-          <dd>الدروس مسجّلة، تشغّلينها في الوقت الذي يناسبك وتعيدينها كما تشائين.</dd>
+          <dd>الدروس مكتوبة ومتاحة في أي وقت، وتُضاف إليها الفيديوهات عند تجهيزها.</dd>
           <dt>هل أحتاج ماكينة خياطة؟</dt>
           <dd>دروس الأساسيات والتطبيق تحتاج ماكينة. دروس الشرح النظري يمكن متابعتها قبل شراء ماكينة.</dd>
           <dt>هل الموقع للنساء فقط؟</dt>
           <dd>نعم، صبايا أكاديمي للنساء، والنصوص كلها موجّهة لك.</dd>
+          <dt>هل التسجيل مفتوح؟</dt>
+          <dd>التسجيل يفتح قريبًا، وحالته تظهر في صفحة التسجيل. الدروس المتاحة لا تحتاج تسجيلًا لقراءتها.</dd>
           <dt>هل أحتاج حسابًا أو كلمة سر؟</dt>
           <dd>لا. التقدّم يُحفظ على الجهاز نفسه، ولا نطلب كلمة سر.</dd>
           <dt>ما المستوى المناسب لي؟</dt>
@@ -648,20 +652,21 @@ function registerPage() {
   const wa = (site.registration.whatsapp || '').replace(/[^\d]/g, '');
   const email = site.registration.email || '';
   const ready = Boolean(wa || email);
+  const firstLesson = readyLessons[0];
   const options = allCourses
     .map((c) => `<option value="${esc(c.title)}">${esc(c.title)} — ${esc(c.level)}</option>`)
     .join('');
-  const body = `
-  <section class="page-head">
-    <div class="wrap">
-      ${crumbs(depth, [{ label: 'الرئيسية', href: '' }, { label: 'التسجيل' }])}
-      <h1>التسجيل</h1>
-      <p class="lead muted">نموذج قصير، وبعده نتواصل معك لتأكيد الدورة وطريقة الدخول إلى الدروس.</p>
-    </div>
-  </section>
-  <div class="wrap about-grid">
-    <div class="card">
-      ${ready ? '' : draftBar('نموذج التسجيل جاهز، وينتظر رقم الواتساب أو البريد الرسمي ليعمل.')}
+  const closed = `
+      <div class="card">
+        <h2>التسجيل يفتح قريبًا</h2>
+        <p class="muted">نُجهّز طريقة استقبال الطلبات، وسيظهر النموذج في هذه الصفحة عند فتح التسجيل.</p>
+        <p class="muted mb-0">في هذه الأثناء، الدروس المتاحة مفتوحة، ويمكنك البدء منها الآن.</p>
+        <div class="btn-row" style="margin-top:18px">
+          <a class="btn btn-accent" href="${lessonUrl(firstLesson.course, firstLesson)}">ابدئي من أول درس</a>
+          <a class="btn btn-ghost" href="sewing/">مسار الخياطة</a>
+        </div>
+      </div>`;
+  const form = `
       <h2>بياناتك</h2>
       <form class="reg-form" id="reg-form" data-whatsapp="${esc(wa)}" data-email="${esc(email)}">
         <div class="field">
@@ -684,14 +689,21 @@ function registerPage() {
           <label for="rf-note">سؤال أو ملاحظة (اختياري)</label>
           <textarea id="rf-note" name="note" rows="3" placeholder="مثال: عندي خبرة بسيطة في الخياطة"></textarea>
         </div>
-        <button class="btn btn-accent" type="submit" id="reg-submit"${ready ? '' : ' disabled aria-disabled="true"'}>إرسال الطلب</button>
-        <p class="small muted" style="margin-top:12px" id="reg-status">
-          ${ready
-            ? 'بالضغط على «إرسال الطلب» تُفتح رسالة جاهزة على واتساب فيها بياناتك، وتُرسلينها بنفسك.'
-            : 'التسجيل يفتح فور إضافة رقم الواتساب الرسمي. حتى ذلك الحين، أرسلي طلبك من صفحة التواصل.'}
-        </p>
+        <button class="btn btn-accent" type="submit" id="reg-submit">إرسال الطلب</button>
+        <p class="small muted" style="margin-top:12px" id="reg-status">بالضغط على «إرسال الطلب» تُفتح رسالة جاهزة فيها بياناتك، وتُرسلينها بنفسك.</p>
         <p class="small muted">نستخدم بياناتك للتواصل معك بخصوص الدورة التي اخترتها فقط.</p>
-      </form>
+      </form>`;
+  const body = `
+  <section class="page-head">
+    <div class="wrap">
+      ${crumbs(depth, [{ label: 'الرئيسية', href: '' }, { label: 'التسجيل' }])}
+      <h1>التسجيل</h1>
+      <p class="lead muted">${ready ? 'نموذج قصير، وبعده نتواصل معك لتأكيد الدورة وطريقة الدخول إلى الدروس.' : 'التسجيل يفتح قريبًا، والدروس المتاحة مفتوحة الآن.'}</p>
+    </div>
+  </section>
+  <div class="wrap about-grid">
+    <div class="card">
+      ${ready ? form : closed}
     </div>
     <aside class="side">
       <div class="card">
@@ -713,7 +725,7 @@ function registerPage() {
   return writePage('register/index.html', shell({
     depth, active: '',
     title: `التسجيل — ${site.name}`,
-    desc: 'سجّلي في دورات الخياطة في صبايا أكاديمي: نموذج قصير، ونتواصل معك لتأكيد الدورة.',
+    desc: 'التسجيل في دورات الخياطة في صبايا أكاديمي.',
     body, canonical: 'register/',
   }));
 }
