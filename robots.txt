@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://sabaya-academy.pages.dev/sitemap.xml

@@ -302,3 +302,180 @@ ul{margin:0 0 1em;padding-inline-start:1.2em}
 .vc-txt{display:flex;flex-direction:column;gap:2px;min-width:0}
 .video-card strong{display:block;font-size:.98rem;color:var(--purple-700)}
 .video-card .small{display:block}
+
+/* ================= المنصة: مكوّنات جديدة ================= */
+
+/* شريط الأرقام في الرئيسية */
+.stats{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 0;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px;box-shadow:var(--shadow-sm);
+}
+.stat{text-align:center;display:flex;flex-direction:column;gap:2px}
+.stat strong{font-size:1.5rem;color:var(--purple-700);line-height:1.2}
+.stat span{font-size:.85rem;color:var(--muted)}
+
+/* بطاقة «تابعي من حيث توقفتِ» */
+.continue-card{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;
+  background:var(--tint-2);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;margin-top:14px;
+}
+.continue-card div{display:flex;flex-direction:column;gap:2px}
+.continue-card strong{color:var(--purple-700)}
+
+/* مسار الدورات */
+.path-list{display:grid;gap:12px}
+.path-card{
+  display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px;color:var(--ink);
+  box-shadow:var(--shadow-sm);transition:.18s ease;
+}
+.path-card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:#D9CBE6}
+.path-num{
+  width:38px;height:38px;border-radius:50%;background:var(--tint);color:var(--purple-700);
+  display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem;
+}
+.path-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.path-body h3{margin:0;font-size:1.08rem}
+.path-body p{margin:0;color:var(--muted);font-size:.96rem}
+.path-body .meta{display:flex;flex-wrap:wrap;gap:8px}
+.path-go{grid-column:2;color:var(--magenta);font-weight:700;font-size:.95rem}
+@media (min-width:760px){
+  .path-card{grid-template-columns:auto 1fr auto;align-items:center;padding:20px 22px}
+  .path-go{grid-column:auto;white-space:nowrap}
+}
+
+/* شريط التقدّم */
+.progress{display:flex;flex-direction:column;gap:6px;margin-top:12px}
+.progress-bar{height:8px;border-radius:999px;background:var(--tint);overflow:hidden}
+.progress-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--magenta),var(--gold));transition:width .3s ease}
+
+/* أربع بطاقات في قسم «ماذا تجدين» */
+.tiles-2{grid-template-columns:1fr}
+@media (min-width:700px){.tiles-2{grid-template-columns:repeat(2,1fr)}}
+
+/* قائمة الدروس */
+.lesson-list{display:grid;gap:10px}
+.lesson-card{
+  display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);
+  border-radius:14px;padding:14px 16px;color:var(--ink);box-shadow:var(--shadow-sm);
+}
+.lesson-card:hover{border-color:#D9CBE6}
+.lesson-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.lesson-body strong{color:var(--purple-700);font-size:1rem}
+.lesson-go{color:var(--magenta);font-weight:700;font-size:.9rem;white-space:nowrap}
+.lesson-check{
+  flex:0 0 24px;width:24px;height:24px;border-radius:50%;border:2px solid var(--line);background:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.lesson-check.is-done{border-color:var(--purple);background:var(--purple)}
+.lesson-check.is-done::after{
+  content:"";width:12px;height:7px;border-inline-start:2px solid #fff;border-bottom:2px solid #fff;
+  transform:rotate(-45deg) translateY(-1px);
+}
+
+/* قائمة دروس الدورة */
+.lesson-ol{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.lesson-ol li a,.lesson-ol li.lo-soon{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);
+  border-radius:12px;color:var(--ink);background:var(--tint-2);
+}
+.lesson-ol li a:hover{border-color:#D9CBE6;background:#fff}
+.lesson-ol li.lo-soon{background:#fff;opacity:.85}
+.lo-num{
+  flex:0 0 30px;width:30px;height:30px;border-radius:50%;background:#fff;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--purple);font-size:.9rem;
+}
+.lo-body{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}
+.lo-body strong{color:var(--purple-700)}
+.lo-go{color:var(--magenta);font-weight:700;font-size:.88rem;white-space:nowrap}
+
+/* خطوات الدرس */
+.step-list{list-style:none;margin:0;padding:0;display:grid;gap:18px;counter-reset:sl}
+.step-list li{display:flex;gap:14px;align-items:flex-start}
+.sl-num{
+  flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:var(--purple);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-weight:800;
+}
+.sl-body h3{margin:0 0 .25em;font-size:1.02rem;color:var(--purple-700)}
+.sl-body p{color:var(--muted);font-size:.97rem}
+
+/* الباترون والملفات */
+.file-link{
+  display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:14px;
+  padding:14px;color:var(--ink);background:var(--tint-2);
+}
+.file-link:hover{border-color:#D9CBE6;background:#fff}
+.file-link .tile-icon{flex:0 0 46px;width:46px;height:46px;border-radius:12px}
+.file-link > span:last-child{display:flex;flex-direction:column;gap:2px;color:var(--ink)}
+.file-link strong{color:var(--purple-700);font-size:1rem}
+
+/* بطاقات التمرين والملاحظة */
+.card-practice{border-inline-start:4px solid var(--magenta)}
+.card-tip{background:#FFFBF3;border-color:#F3E2C4}
+.card-tip h2{color:#8a5a09}
+
+/* تنقّل بين الدروس */
+.lesson-nav{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.lesson-nav .btn{flex:1 1 240px}
+
+/* قائمة الدروس المصغّرة في الشريط الجانبي */
+.mini-lessons{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.mini-lessons li a,.mini-lessons li.soon{
+  display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;color:var(--ink);font-size:.92rem;
+}
+.mini-lessons li a:hover{background:var(--tint-2)}
+.mini-lessons li.current a{background:var(--tint);color:var(--purple-700);font-weight:700}
+.mini-lessons li.soon{color:var(--muted);opacity:.8}
+.mini-lessons .lesson-check{flex:0 0 18px;width:18px;height:18px;margin-inline-start:auto}
+.mini-lessons .lesson-check.is-done::after{width:9px;height:5px}
+.mi-num{
+  flex:0 0 22px;width:22px;height:22px;border-radius:50%;background:var(--tint-2);border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:var(--purple);
+}
+
+/* فلاتر الدروس */
+.filters{display:grid;gap:12px;margin-bottom:18px}
+.search-box input{
+  width:100%;min-height:48px;border:1px solid var(--line);border-radius:999px;padding:.6em 1.1em;
+  font-family:inherit;font-size:1rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:2px solid var(--purple);outline-offset:1px;border-color:transparent}
+.chip-btn{
+  font-family:inherit;cursor:pointer;background:#fff;color:var(--purple);border:1px solid var(--line);
+  font-size:.9rem;font-weight:700;padding:.35em 1em;border-radius:999px;min-height:38px;
+}
+.chip-btn.is-on{background:var(--purple);color:#fff;border-color:var(--purple)}
+.empty-state{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:18px;text-align:center}
+
+/* أسئلة متكرّرة */
+.faq{margin:0}
+.faq dt{font-weight:800;color:var(--purple-700);margin-top:14px}
+.faq dt:first-child{margin-top:0}
+.faq dd{margin:.3em 0 0;color:var(--muted);font-size:.97rem}
+
+/* نموذج التسجيل */
+.reg-form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+.field label{font-weight:700;font-size:.95rem;color:var(--purple-700)}
+.field input,.field select,.field textarea{
+  width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:.65em .9em;
+  font-family:inherit;font-size:1rem;background:#fff;color:var(--ink);
+}
+.field textarea{min-height:96px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--purple);outline-offset:1px;border-color:transparent}
+.reg-form .btn{justify-self:start;min-width:200px}
+.reg-form .btn[disabled]{opacity:.55;cursor:not-allowed}
+
+/* شريط الدعوة للتسجيل */
+.cta-band{
+  display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;
+  background:linear-gradient(135deg,var(--purple),var(--purple-700));color:#fff;
+  border-radius:var(--radius-lg);padding:26px 24px;
+}
+.cta-band h2{color:#fff;margin-bottom:.2em}
+.cta-band p{color:rgba(255,255,255,.85);margin:0}
+.cta-band .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.cta-band .btn-ghost:hover{background:rgba(255,255,255,.12);color:#fff}
+
+/* حالة الزر المعطّل */
+.btn[disabled],.btn[aria-disabled="true"]{background:var(--line)!important;color:#8b7f96!important;border-color:transparent!important;box-shadow:none!important;cursor:not-allowed;transform:none!important}

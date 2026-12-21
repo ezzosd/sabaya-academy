@@ -1,3 +1,5 @@
 /concrete / 302
 /concrete/ / 302
 /concrete/* / 302
+/sewing/sample/ /sewing/basics/ 301
+/sewing/sample/* /sewing/basics/ 301
