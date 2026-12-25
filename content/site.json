@@ -3,12 +3,15 @@
   "tagline": "منصة تعليمية للخياطة",
   "baseUrl": "https://sabaya-academy.pages.dev",
   "registration": {
-    "whatsapp": "",
+    "whatsapp": "201123990309",
     "email": ""
   },
   "contact": {
-    "whatsapp": "",
+    "whatsapp": "201123990309",
     "email": ""
   },
-  "note": "الأسعار والمواعيد وأسماء المدرّبات تُعلن قريبًا."
+  "note": "الأسعار والمواعيد وأسماء المدرّبات تُعلن قريبًا.",
+  "social": {
+    "youtube": "https://www.youtube.com/@sabaya1565"
+  }
 }

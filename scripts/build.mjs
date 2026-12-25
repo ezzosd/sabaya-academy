@@ -74,6 +74,13 @@ function footer(depth) {
         <ul>
           <li><a href="${u}about/">من نحن</a></li>
           <li><a href="${u}contact/">تواصل</a></li>
+          <li><a href="${u}register/">التسجيل على واتساب</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>تابعينا</h4>
+        <ul>
+          ${site.social && site.social.youtube ? `<li><a href="${esc(site.social.youtube)}" target="_blank" rel="noopener">قناة صبايا أكاديمي على يوتيوب</a></li>` : ''}
         </ul>
       </div>
     </div>
@@ -287,7 +294,7 @@ function homePage() {
       <div class="cta-band">
         <div>
           <h2>جاهزة تبدئين؟</h2>
-          <p>ابدئي من أول درس في المسار الآن. التسجيل يفتح قريبًا.</p>
+          <p>ابدئي من أول درس في المسار الآن. والتسجيل على واتساب من صفحة التسجيل.</p>
         </div>
         <div class="btn-row"><a class="btn btn-accent" href="${lessonUrl(firstLesson.course, firstLesson)}">ابدئي من أول درس</a><a class="btn btn-ghost" href="lessons/">كل الدروس</a></div>
       </div>
@@ -612,7 +619,7 @@ function startPage() {
           <dt>هل الموقع للنساء فقط؟</dt>
           <dd>نعم، صبايا أكاديمي للنساء، والنصوص كلها موجّهة لك.</dd>
           <dt>هل التسجيل مفتوح؟</dt>
-          <dd>التسجيل يفتح قريبًا، وحالته تظهر في صفحة التسجيل. الدروس المتاحة لا تحتاج تسجيلًا لقراءتها.</dd>
+          <dd>التسجيل على واتساب، ورقمه في صفحة التسجيل. الدروس المتاحة لا تحتاج تسجيلًا لقراءتها.</dd>
           <dt>هل أحتاج حسابًا أو كلمة سر؟</dt>
           <dd>لا. التقدّم يُحفظ على الجهاز نفسه، ولا نطلب كلمة سر.</dd>
           <dt>ما المستوى المناسب لي؟</dt>
@@ -649,13 +656,11 @@ function startPage() {
 /* ---------- register ---------- */
 function registerPage() {
   const depth = 1;
-  const wa = (site.registration.whatsapp || '').replace(/[^\d]/g, '');
-  const email = site.registration.email || '';
-  const ready = Boolean(wa || email);
+  const waDigits = (site.registration.whatsapp || '').replace(/[^\d]/g, '');
+  const waPretty = waDigits ? '+' + waDigits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4') : '';
+  const waLink = waDigits ? `https://wa.me/${waDigits}` : '';
+  const ready = Boolean(waDigits);
   const firstLesson = readyLessons[0];
-  const options = allCourses
-    .map((c) => `<option value="${esc(c.title)}">${esc(c.title)} — ${esc(c.level)}</option>`)
-    .join('');
   const closed = `
       <div class="card">
         <h2>التسجيل يفتح قريبًا</h2>
@@ -666,45 +671,28 @@ function registerPage() {
           <a class="btn btn-ghost" href="sewing/">مسار الخياطة</a>
         </div>
       </div>`;
-  const form = `
-      <h2>بياناتك</h2>
-      <form class="reg-form" id="reg-form" data-whatsapp="${esc(wa)}" data-email="${esc(email)}">
-        <div class="field">
-          <label for="rf-name">الاسم</label>
-          <input id="rf-name" name="name" type="text" required autocomplete="name" placeholder="اسمك">
+  const open = `
+      <div class="card">
+        <h2>التسجيل على واتساب</h2>
+        <p class="muted">التسجيل في صبايا أكاديمي يتم عبر واتساب. أرسلي رسالة على الرقم التالي، واذكري فيها اسمك وبلدك والدورة التي تريدين البدء بها.</p>
+        <p class="reg-wa-label">رقم التسجيل على واتساب</p>
+        <a class="reg-wa" href="${waLink}" target="_blank" rel="noopener"><span dir="ltr">${esc(waPretty)}</span></a>
+        <div class="btn-row" style="margin-top:18px">
+          <a class="btn btn-accent" href="${waLink}" target="_blank" rel="noopener">أرسلي رسالة على واتساب</a>
+          <a class="btn btn-ghost" href="sewing/">مسار الخياطة</a>
         </div>
-        <div class="field">
-          <label for="rf-country">البلد</label>
-          <input id="rf-country" name="country" type="text" required autocomplete="country-name" placeholder="مثال: مصر">
-        </div>
-        <div class="field">
-          <label for="rf-phone">رقم الواتساب</label>
-          <input id="rf-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="مع مفتاح الدولة">
-        </div>
-        <div class="field">
-          <label for="rf-course">الدورة التي تبدأين بها</label>
-          <select id="rf-course" name="course">${options}</select>
-        </div>
-        <div class="field">
-          <label for="rf-note">سؤال أو ملاحظة (اختياري)</label>
-          <textarea id="rf-note" name="note" rows="3" placeholder="مثال: عندي خبرة بسيطة في الخياطة"></textarea>
-        </div>
-        <button class="btn btn-accent" type="submit" id="reg-submit">إرسال الطلب</button>
-        <p class="small muted" style="margin-top:12px" id="reg-status">بالضغط على «إرسال الطلب» تُفتح رسالة جاهزة فيها بياناتك، وتُرسلينها بنفسك.</p>
-        <p class="small muted">نستخدم بياناتك للتواصل معك بخصوص الدورة التي اخترتها فقط.</p>
-      </form>`;
+        <p class="small muted" style="margin-top:16px;margin-bottom:0">الدورات أونلاين، والرد يصلك على واتساب. الأسعار تُعلن قريبًا.</p>
+      </div>`;
   const body = `
   <section class="page-head">
     <div class="wrap">
       ${crumbs(depth, [{ label: 'الرئيسية', href: '' }, { label: 'التسجيل' }])}
       <h1>التسجيل</h1>
-      <p class="lead muted">${ready ? 'نموذج قصير، وبعده نتواصل معك لتأكيد الدورة وطريقة الدخول إلى الدروس.' : 'التسجيل يفتح قريبًا، والدروس المتاحة مفتوحة الآن.'}</p>
+      <p class="lead muted">${ready ? 'التسجيل على واتساب: أرسلي رسالة على الرقم أدناه، والدروس المتاحة مفتوحة الآن.' : 'التسجيل يفتح قريبًا، والدروس المتاحة مفتوحة الآن.'}</p>
     </div>
   </section>
   <div class="wrap about-grid">
-    <div class="card">
-      ${ready ? form : closed}
-    </div>
+    ${ready ? open : closed}
     <aside class="side">
       <div class="card">
         <h2 style="font-size:1.05rem">قبل التسجيل</h2>
@@ -725,7 +713,7 @@ function registerPage() {
   return writePage('register/index.html', shell({
     depth, active: '',
     title: `التسجيل — ${site.name}`,
-    desc: 'التسجيل في دورات الخياطة في صبايا أكاديمي.',
+    desc: 'التسجيل في دورات الخياطة في صبايا أكاديمي عبر واتساب.',
     body, canonical: 'register/',
   }));
 }
@@ -769,7 +757,10 @@ function aboutPage() {
 function contactPage() {
   const depth = 1;
   const wa = site.contact.whatsapp || '';
+  const waDigits = wa.replace(/[^\d]/g, '');
+  const waPretty = waDigits ? '+' + waDigits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4') : '';
   const email = site.contact.email || '';
+  const youtube = (site.social && site.social.youtube) || '';
   const body = `
   <section class="page-head"><div class="wrap">
     ${crumbs(depth, [{ label: 'الرئيسية', href: '' }, { label: 'تواصل' }])}
@@ -780,11 +771,12 @@ function contactPage() {
     <div class="card">
       <h2>طرق التواصل</h2>
       <ul class="note-list">
-        <li>واتساب: ${wa ? `<a href="https://wa.me/${esc(wa.replace(/[^\d]/g, ''))}">${esc(wa)}</a>` : '<span class="field-pending">يُعلن قريبًا</span>'}</li>
+        <li>واتساب (التسجيل): ${waDigits ? `<a href="https://wa.me/${esc(waDigits)}" target="_blank" rel="noopener"><span dir="ltr">${esc(waPretty)}</span></a>` : '<span class="field-pending">يُعلن قريبًا</span>'}</li>
         <li>البريد الإلكتروني: ${email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : '<span class="field-pending">يُعلن قريبًا</span>'}</li>
+        <li>يوتيوب: ${youtube ? `<a href="${esc(youtube)}" target="_blank" rel="noopener">قناة صبايا أكاديمي على يوتيوب</a>` : '<span class="field-pending">يُعلن قريبًا</span>'}</li>
         <li>التسجيل: من صفحة <a href="register/">التسجيل</a></li>
       </ul>
-      <p class="small muted" style="margin-top:14px">${wa || email ? '' : 'تُستكمل فور إرسالك الأرقام والبريد الإلكتروني الرسمي.'}</p>
+      <p class="small muted" style="margin-top:14px">${wa || email ? 'رقم واتساب هو رقم التسجيل: أرسلي عليه اسمك وبلدك والدورة التي تريدين البدء بها.' : 'تُستكمل فور إرسالك الأرقام والبريد الإلكتروني الرسمي.'}</p>
     </div>
     <aside class="side">
       <div class="card">

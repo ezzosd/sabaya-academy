@@ -250,7 +250,7 @@ ul{margin:0 0 1em;padding-inline-start:1.2em}
 /* ---------- footer ---------- */
 .site-footer{background:#fff;border-top:1px solid var(--line);padding:34px 0 24px;margin-top:20px}
 .footer-grid{display:grid;gap:26px}
-@media (min-width:760px){.footer-grid{grid-template-columns:1.2fr .8fr .8fr}}
+@media (min-width:760px){.footer-grid{grid-template-columns:1.2fr .7fr .7fr .7fr}}
 .footer-brand img{height:124px;width:auto;margin-bottom:12px}
 .footer-brand p{color:var(--muted);font-size:.95rem;max-width:32ch}
 .footer-col h4{font-size:1rem;margin-bottom:.7em}
@@ -479,3 +479,8 @@ ul{margin:0 0 1em;padding-inline-start:1.2em}
 
 /* حالة الزر المعطّل */
 .btn[disabled],.btn[aria-disabled="true"]{background:var(--line)!important;color:#8b7f96!important;border-color:transparent!important;box-shadow:none!important;cursor:not-allowed;transform:none!important}
+
+/* رقم التسجيل على واتساب */
+.reg-wa-label{font-size:.9rem;color:var(--muted);margin:14px 0 4px}
+.reg-wa{display:inline-block;font-size:1.45rem;font-weight:800;color:var(--purple);text-decoration:none;letter-spacing:.4px;padding:2px 0}
+.reg-wa:hover,.reg-wa:focus{color:var(--magenta);text-decoration:underline}
