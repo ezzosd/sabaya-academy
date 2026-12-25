@@ -18,12 +18,18 @@ const pad = (n) => String(n).padStart(2, '0');
 // on a phone and nothing third-party loads before that press.
 function videoCard(v, opts = {}) {
   const label = opts.label || 'تشغيل الفيديو';
-  return `<div class="video" data-video-id="${esc(v.id)}" data-video-title="${esc(v.title)}">
-        <button class="video-facade" type="button" aria-label="${esc(label)}">
-          <span class="play">${ICONS.play}</span>
-          <span class="video-meta"><strong>${esc(v.title)}</strong><span>${esc(v.note || opts.sub || 'فيديو من قناة صبايا')}</span></span>
-        </button>
-      </div>`;
+  const poster = `https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg`;
+  // The poster image carries the video's own title, so the card keeps its text under the thumbnail
+  // instead of printing a second copy over it. Nothing third-party loads until the play press.
+  return `<figure class="video-tile">
+        <div class="video" data-video-id="${esc(v.id)}" data-video-title="${esc(v.title)}">
+          <button class="video-facade" type="button" aria-label="${esc(label)}">
+            <img class="video-poster" src="${poster}" alt="" width="480" height="360" loading="lazy" decoding="async">
+            <span class="play">${ICONS.play}</span>
+          </button>
+        </div>
+        <figcaption><strong>${esc(v.title)}</strong><span>${esc(v.note || opts.sub || 'فيديو من قناة صبايا')}</span></figcaption>
+      </figure>`;
 }
 
 const prettyPhone = (d) =>

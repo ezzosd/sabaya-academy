@@ -291,6 +291,14 @@ ul{margin:0 0 1em;padding-inline-start:1.2em}
 .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .video-empty{padding:6px 0}
 .video-grid{display:grid;gap:14px}
+/* بطاقة فيديو: صورة مصغّرة + زر تشغيل، والنص تحتها لا فوقها */
+.video-tile{margin:0;display:grid;gap:10px}
+.video-tile .video-poster{opacity:1}
+/* الصورة المصغّرة تُرسم فوق زر التشغيل بالخطأ لأنها absolute، فنرفع الزر فوقها */
+.video-facade .play{position:relative;z-index:2}
+.video-tile figcaption{display:grid;gap:3px}
+.video-tile figcaption strong{color:var(--purple-700);font-size:1rem}
+.video-tile figcaption span{color:var(--muted);font-size:.9rem;line-height:1.7}
 @media (min-width:760px){.video-grid{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
 .video-card{
   display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);
