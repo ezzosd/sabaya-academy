@@ -3,15 +3,30 @@
   "tagline": "منصة تعليمية للخياطة",
   "baseUrl": "https://sabaya-academy.pages.dev",
   "registration": {
-    "whatsapp": "201123990309",
+    "whatsapp": "249912669619",
     "email": ""
   },
   "contact": {
-    "whatsapp": "201123990309",
+    "whatsapp": "249912669619",
     "email": ""
   },
   "note": "الأسعار والمواعيد وأسماء المدرّبات تُعلن قريبًا.",
   "social": {
     "youtube": "https://www.youtube.com/@sabaya1565"
+  },
+  "videos": {
+    "channel": "https://www.youtube.com/@sabaya1565",
+    "featured": [
+      {
+        "id": "2iDC1d1Q7-I",
+        "title": "فيديو تحفيزي: مقدمة قبل الدورات",
+        "note": "لماذا التعلّم الآن، وما الذي ستجدينه في الدورات."
+      },
+      {
+        "id": "bNQaOpwEkhc",
+        "title": "لماذا بدأت قناة صبايا؟",
+        "note": "أول قناة سودانية للتفصيل والخياطة، ومن أين جاءت الفكرة."
+      }
+    ]
   }
 }

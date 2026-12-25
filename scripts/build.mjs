@@ -11,6 +11,27 @@ const esc = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const up = (n) => '../'.repeat(n);
 const pad = (n) => String(n).padStart(2, '0');
+// Country codes are not all two digits, so a phone is grouped by its length instead of assuming
+// Egypt: a 12-digit number reads +249 912 669 619 and an 11-digit one +20 100 000 0000.
+// A video card: the poster/button is all that loads up front. assets/app.js swaps in the
+// youtube-nocookie iframe only when the visitor presses play, so a page with videos stays fast
+// on a phone and nothing third-party loads before that press.
+function videoCard(v, opts = {}) {
+  const label = opts.label || 'تشغيل الفيديو';
+  return `<div class="video" data-video-id="${esc(v.id)}" data-video-title="${esc(v.title)}">
+        <button class="video-facade" type="button" aria-label="${esc(label)}">
+          <span class="play">${ICONS.play}</span>
+          <span class="video-meta"><strong>${esc(v.title)}</strong><span>${esc(v.note || opts.sub || 'فيديو من قناة صبايا')}</span></span>
+        </button>
+      </div>`;
+}
+
+const prettyPhone = (d) =>
+  d.length === 12
+    ? '+' + d.slice(0, 3) + ' ' + d.slice(3, 6) + ' ' + d.slice(6, 9) + ' ' + d.slice(9)
+    : d.length === 11
+      ? '+' + d.slice(0, 2) + ' ' + d.slice(2, 5) + ' ' + d.slice(5, 8) + ' ' + d.slice(8)
+      : '+' + d;
 
 const NAV = [
   { key: 'home', href: '', label: 'الرئيسية' },
@@ -276,6 +297,20 @@ function homePage() {
     </div>
   </section>
 
+  ${site.videos && site.videos.featured && site.videos.featured.length ? `
+  <section class="block" id="videos">
+    <div class="wrap">
+      <div class="block-head">
+        <h2>فيديوهات</h2>
+        <p>مقاطع قصيرة من قناة صبايا على يوتيوب: مقدمة قبل الدورات، وقصة القناة.</p>
+      </div>
+      <div class="video-grid">
+        ${site.videos.featured.map((v) => videoCard(v, { label: 'تشغيل ' + v.title })).join('\n')}
+      </div>
+      ${site.videos.channel ? `<div class="btn-row" style="margin-top:22px"><a class="btn btn-ghost" href="${esc(site.videos.channel)}" target="_blank" rel="noopener">شوف كل الفيديوهات على يوتيوب</a></div>` : ''}
+    </div>
+  </section>` : ''}
+
   <section class="block block-tint">
     <div class="wrap">
       <div class="block-head">
@@ -388,6 +423,10 @@ function coursePage(course) {
   <div class="wrap course-layout">
     <div>
       ${draftBar('صفحة الدورة. عناوين الدروس ومحتواها نموذج للمراجعة قبل النشر.')}
+      ${course.video ? `<div class="card">
+        <h2>فيديو الدورة</h2>
+        ${videoCard(course.video, { label: 'تشغيل فيديو الدورة' })}
+      </div>` : ''}
       <div class="card">
         <h2>دروس الدورة</h2>
         <ol class="lesson-ol">
@@ -657,7 +696,7 @@ function startPage() {
 function registerPage() {
   const depth = 1;
   const waDigits = (site.registration.whatsapp || '').replace(/[^\d]/g, '');
-  const waPretty = waDigits ? '+' + waDigits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4') : '';
+  const waPretty = waDigits ? prettyPhone(waDigits) : '';
   const waLink = waDigits ? `https://wa.me/${waDigits}` : '';
   const ready = Boolean(waDigits);
   const firstLesson = readyLessons[0];
@@ -758,7 +797,7 @@ function contactPage() {
   const depth = 1;
   const wa = site.contact.whatsapp || '';
   const waDigits = wa.replace(/[^\d]/g, '');
-  const waPretty = waDigits ? '+' + waDigits.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})$/, '$1 $2 $3 $4') : '';
+  const waPretty = waDigits ? prettyPhone(waDigits) : '';
   const email = site.contact.email || '';
   const youtube = (site.social && site.social.youtube) || '';
   const body = `
